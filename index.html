@@ -3,868 +3,699 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siyu Liu · Computational Materials Science</title>
-  <meta name="description" content="Siyu Liu — Ph.D. candidate in the Materials Theory Group at HKU, building autonomous workflows that connect atomistic simulations, scientific foundation models, and large language models for accelerated materials discovery." />
+  <title>Siyu Liu (刘思宇) · The University of Hong Kong</title>
+  <meta name="description" content="Siyu Liu, Ph.D. candidate in Mechanical Engineering at the University of Hong Kong. I study how AI agents learn from past simulations and experiments in materials science." />
   <link rel="icon" href="static/assets/favicon.ico" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf9f5;
-      --surface: #f4f2ea;
-      --border: #e6e2d6;
-      --ink: #1a1915;
-      --ink-soft: #46443d;
-      --muted: #86837a;
-      --accent: #c15f3c;
-      --accent-soft: #cc785c;
-      --serif: "Newsreader", Georgia, "Times New Roman", serif;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --ink: #454b50;
+      --muted: #626d76;
+      --link: #154ca3;
+      --blue: #006fad;
+      --rule: #e8ecef;
+      --gutter: clamp(16px, 4vw, 52px);
     }
-
     * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
-      background: var(--bg);
+      background: #fff;
       color: var(--ink);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
+      font: 15px/1.55 "Trebuchet MS", Helvetica, Arial, sans-serif;
+      overflow-wrap: anywhere;
     }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { color: var(--accent-soft); }
-
-    .wrap { max-width: 760px; margin: 0 auto; padding: 0 28px; }
-
-    /* ---------- Nav ---------- */
-    header.nav {
+    a { color: var(--link); text-underline-offset: 2px; }
+    a:hover { color: #002962; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+    }
+    p, h1, h2, h3, ul { margin: 0; }
+    ul { padding-left: 1.9em; }
+    li + li { margin-top: 8px; }
+    button, summary { font: inherit; color: inherit; cursor: pointer; }
+    .wrap { width: min(1250px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+    header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(250, 249, 245, 0.82);
-      backdrop-filter: saturate(180%) blur(12px);
-      border-bottom: 1px solid var(--border);
+      z-index: 2;
+      background: white;
+      border-bottom: 1px solid var(--rule);
     }
-    .nav-inner {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 16px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: nowrap;
-      gap: 40px;
+    nav { display: flex; align-items: center; gap: 32px; height: 54px; }
+    nav a, nav summary { color: var(--muted); text-decoration: none; }
+    nav a:hover, nav summary:hover { color: var(--link); }
+    .home { font-weight: bold; margin-right: 24px; }
+    .more { display: contents; }
+    .more summary { display: none; }
+    .more div { display: flex; gap: 32px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 214px minmax(0, 1fr);
+      gap: clamp(32px, 4vw, 52px);
+      align-items: start;
+      padding-block: 22px 44px;
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      flex-shrink: 0;
-      font-family: var(--serif);
-      font-size: 1.1rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-    }
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--accent-soft), var(--accent));
-      color: #fff;
-      font-size: 0.92rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      box-shadow: 0 2px 9px rgba(193, 95, 60, 0.30);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .brand:hover { color: var(--ink); }
-    .brand:hover .brand-mark {
-      transform: translateY(-1px) rotate(-3deg);
-      box-shadow: 0 4px 14px rgba(193, 95, 60, 0.38);
-    }
-    .brand-name { transition: color 0.15s ease; white-space: nowrap; }
-    .brand:hover .brand-name { color: var(--accent); }
-    .nav-links { display: flex; gap: 24px; flex-shrink: 0; }
-    .nav-links a {
-      color: var(--ink-soft);
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.15s ease;
-    }
-    .nav-links a:hover { color: var(--accent); }
-
-    /* ---------- Hero ---------- */
-    .hero { padding: 84px 0 56px; }
-    .hero-top {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      margin-bottom: 34px;
-    }
+    aside { position: sticky; top: 78px; padding-top: 12px; }
     .avatar {
-      width: 104px;
-      height: 104px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 18px rgba(26, 25, 21, 0.06);
-    }
-    .eyebrow {
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin: 0 0 8px;
-    }
-    .hero h1 {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: 2.7rem;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      margin: 0;
-      color: var(--ink);
-    }
-    .lede {
-      font-family: var(--serif);
-      font-size: 1.28rem;
-      line-height: 1.55;
-      color: var(--ink-soft);
-      margin: 0 0 30px;
-    }
-    .lede em { color: var(--accent); font-style: italic; }
-
-    .links { display: flex; flex-wrap: wrap; gap: 12px; }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 16px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--bg);
-      color: var(--ink-soft);
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: all 0.15s ease;
-    }
-    a.pill:hover {
-      border-color: var(--accent-soft);
-      color: var(--accent);
-      background: var(--surface);
-    }
-    .pill svg { width: 16px; height: 16px; }
-    #contact { scroll-margin-top: 6rem; padding-inline: 0; border: 0; }
-    #contact img { width: 10.8125rem; min-width: 0; height: auto; }
-
-    /* ---------- Sections ---------- */
-    section { padding: 40px 0; border-top: 1px solid var(--border); }
-    .section-title {
-      font-family: var(--serif);
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin: 0 0 24px;
-      color: var(--ink);
-    }
-
-    /* Education */
-    .edu-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 18px;
-      padding: 12px 0;
-    }
-    .edu-item + .edu-item { border-top: 1px dashed var(--border); }
-    .edu-degree { font-weight: 600; color: var(--ink); }
-    .edu-detail { color: var(--muted); font-size: 0.95rem; }
-    .edu-year {
-      color: var(--muted);
-      font-size: 0.85rem;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    /* Research list */
-    .research-list { list-style: none; margin: 0; padding: 0; }
-    .research-list li {
-      position: relative;
-      padding: 8px 0 8px 24px;
-      color: var(--ink-soft);
-    }
-    .research-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 17px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-    }
-
-    /* Experience */
-    .exp-item { padding: 18px 0; }
-    .exp-item + .exp-item { border-top: 1px solid var(--border); }
-    .exp-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 8px;
-    }
-    .exp-role { font-weight: 600; color: var(--ink); }
-    .exp-org { color: var(--accent); font-weight: 500; }
-    .exp-org::before { content: "·"; margin: 0 8px; color: var(--muted); font-weight: 400; }
-    .exp-year {
-      color: var(--muted);
-      font-size: 0.85rem;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-    .exp-points { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 0.95rem; }
-    .exp-points li { padding: 3px 0; }
-
-    /* Selected Research (highlight cards) */
-    .hl { display: flex; gap: 24px; padding: 24px 0; align-items: flex-start; }
-    .hl + .hl { border-top: 1px solid var(--border); }
-    .hl-fig {
-      flex: 0 0 210px;
       display: block;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #fff;
-      cursor: zoom-in;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      width: 176px;
+      height: 176px;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      padding: 5px;
+      object-fit: cover;
     }
-    .hl-fig:hover { border-color: var(--accent-soft); box-shadow: 0 6px 20px rgba(26,25,21,0.08); }
-    .hl-fig img { width: 100%; display: block; }
-    .hl-body { flex: 1; min-width: 0; }
-    .hl-tag {
+    h1 { font-size: 19px; line-height: 1.25; margin: 10px 0 7px; }
+    .profile-links { display: grid; gap: 11px; margin-top: 21px; }
+    .profile-links > * { display: flex; align-items: center; gap: 8px; }
+    .profile-links svg { width: 16px; height: 16px; flex: none; }
+    .profile-links a { color: inherit; text-decoration: none; }
+    .profile-links a:hover { color: var(--link); text-decoration: underline; }
+    #contact img { width: 173px; height: auto; }
+    section, #contact, #about { scroll-margin-top: 74px; }
+    .intro p + p { margin-top: 10px; }
+    h2 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin: 25px 0 12px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--rule);
+    }
+    h2 span { font-size: .91em; margin-right: 6px; }
+    h3 { font-size: 17px; line-height: 1.35; }
+    .news time {
       display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 6px;
+      vertical-align: .08em;
+      background: var(--blue);
+      color: white;
+      font: bold 12px/1.45 "Trebuchet MS", Helvetica, sans-serif;
+      font-variant-numeric: tabular-nums;
+      padding: 0 5px;
+      margin-right: 6px;
     }
-    .hl-title {
-      font-family: var(--serif);
-      font-size: 1.14rem;
-      font-weight: 600;
-      line-height: 1.35;
+    .news details { margin-top: 9px; }
+    .news summary { width: fit-content; color: var(--link); margin-left: 1.9em; }
+    .news details ul { margin-top: 8px; }
+    .news details[open] .expand, .news details:not([open]) .collapse { display: none; }
+    .switch { display: flex; gap: 20px; margin-bottom: 4px; }
+    .switch a { text-decoration: none; padding-bottom: 3px; }
+    .switch a[aria-current] {
+      font-weight: bold;
       color: var(--ink);
-      margin: 0 0 8px;
+      border-bottom: 2px solid var(--blue);
     }
-    .hl-summary { margin: 0 0 10px; color: var(--ink-soft); font-size: 0.95rem; }
-    .hl-links a { font-size: 0.82rem; font-weight: 600; margin-right: 14px; }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: none;
+    #publications { scroll-margin-top: 168px; }
+    .pub + .pub { border-top: 1px solid var(--rule); }
+    .hl {
+      display: grid;
+      grid-template-columns: 26% 1fr;
+      gap: 22px;
       align-items: center;
-      justify-content: center;
-      padding: 5vh 5vw;
-      background: rgba(26, 25, 21, 0.84);
-      -webkit-backdrop-filter: blur(4px);
-      backdrop-filter: blur(4px);
-      cursor: zoom-out;
-      opacity: 0;
-      transition: opacity 0.18s ease;
+      padding: 17px 0;
     }
-    .lightbox.open { display: flex; opacity: 1; }
-    .lightbox img {
-      max-width: 100%;
-      max-height: 90vh;
-      border-radius: 10px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-      background: #fff;
-      cursor: default;
-    }
-
-    /* Publications */
-    .pub { padding: 18px 0; }
-    .pub + .pub { border-top: 1px solid var(--border); }
-    .pub-title {
-      font-family: var(--serif);
-      font-size: 1.08rem;
-      font-weight: 600;
-      line-height: 1.4;
-      color: var(--ink);
-      margin: 0 0 5px;
-    }
-    .pub-authors { font-size: 0.92rem; color: var(--ink-soft); margin: 0 0 8px; }
-    .pub-authors .me { color: var(--ink); font-weight: 600; }
-    .pub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .venue {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--ink-soft);
-    }
-    .venue.oral { color: var(--accent); border-color: var(--accent-soft); }
-    .pub-year { color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
-    .pub-links { display: inline-flex; gap: 12px; }
-    .pub-links a { font-size: 0.82rem; font-weight: 600; }
-
-    /* Awards */
-    .awards { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-    .awards li {
-      position: relative;
-      padding: 9px 0 9px 26px;
-      color: var(--ink-soft);
-      border-bottom: 1px dashed var(--border);
-    }
-    .awards li:last-child { border-bottom: none; }
-    .awards li::before {
-      content: "★";
-      position: absolute;
-      left: 0;
-      top: 9px;
-      color: var(--accent-soft);
-      font-size: 0.85rem;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0 48px;
-      color: var(--muted);
-      font-size: 0.85rem;
+    .hl + .hl, .entry + .entry, .edu-item + .edu-item { border-top: 1px solid var(--rule); }
+    .hl-fig { cursor: zoom-in; }
+    .hl-fig img { display: block; width: 100%; max-height: 158px; object-fit: contain; }
+    .hl-tag { display: block; font-size: 14px; color: var(--muted); margin-bottom: 3px; }
+    .hl-summary { margin: 5px 0; }
+    .hl-links, .pub-links { display: inline-flex; gap: 12px; }
+    .pub { padding: 10px 0; }
+    .pub-title { font-weight: bold; font-size: 16px; }
+    .me { font-weight: bold; text-decoration: underline; text-underline-offset: 2px; }
+    .pub-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
+    .venue { font-style: italic; }
+    .oral { color: #a03720; font-weight: bold; }
+    .pub-year, .edu-year, .dates { color: var(--muted); font-size: 14px; }
+    .edu-item, .entry-heading {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
+      gap: 2px 12px;
+      flex-wrap: wrap;
     }
-    footer a { color: var(--muted); }
-    footer a:hover { color: var(--accent); }
+    .entry, .edu-item { padding: 10px 0; }
+    .entry p { margin-top: 4px; }
+    .edu-degree { font-weight: bold; }
+    footer { padding: 18px 0 28px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    dialog { border: none; padding: 0; max-width: 94vw; max-height: 94dvh; }
+    dialog::backdrop { background: #111b; }
+    dialog img { display: block; max-width: 94vw; max-height: 85dvh; margin: auto; }
+    dialog button { display: block; border: 0; background: white; padding: 8px 14px; margin-left: auto; }
+    body:has(dialog[open]) { overflow: hidden; }
 
-    @media (max-width: 560px) {
-      .nav-inner { gap: 12px; }
-      .nav-links { gap: 12px; }
-      .nav-links a:nth-child(n+2) { display: none; }
-      .brand { font-size: 0.98rem; gap: 8px; }
-      .brand-mark { width: 30px; height: 30px; font-size: 0.82rem; }
-      .hero { padding: 56px 0 40px; }
-      .hero-top { flex-direction: column; align-items: flex-start; gap: 20px; }
-      .hero h1 { font-size: 2.1rem; }
-      .lede { font-size: 1.12rem; }
-      .edu-item { flex-direction: column; gap: 2px; }
-      .exp-head { flex-direction: column; gap: 2px; }
-      .exp-org::before { display: none; }
-      .exp-org { margin-left: 0; }
-      .hl { flex-direction: column; gap: 16px; }
-      .hl-fig { flex-basis: auto; width: 100%; }
+    @media (max-width: 860px) {
+      .layout { display: block; padding-top: 16px; }
+      aside { display: flex; align-items: center; gap: 16px; padding: 0; position: static; margin-bottom: 24px; }
+      .avatar { width: 92px; height: 92px; padding: 2px; }
+      h1 { margin-top: 0; }
+      .profile-links { margin: 0 0 0 auto; gap: 6px; }
+      nav, .more div { gap: 21px; }
+      .home { margin-right: 4px; }
+    }
+    @media (max-width: 720px) {
+      nav { gap: clamp(12px, 4vw, 24px); }
+      .home { display: none; }
+      .more { display: block; margin-left: auto; position: relative; }
+      .more summary { display: grid; place-content: center; width: 40px; height: 40px; list-style: none; }
+      .more summary::-webkit-details-marker { display: none; }
+      .more div {
+        position: absolute;
+        top: 47px;
+        right: 0;
+        display: grid;
+        gap: 0;
+        background: white;
+        padding: 6px;
+        border: 1px solid var(--rule);
+        box-shadow: 0 5px 15px #18243815;
+      }
+      .more a { padding: 10px 24px; }
+      aside { flex-wrap: wrap; gap: 10px 14px; margin-bottom: 18px; }
+      .avatar { width: 78px; height: 78px; }
+      .profile-links { width: 100%; display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; }
+      .profile-links .location { display: none; }
+      .profile-links a { gap: 4px; }
+      .profile-links svg { width: 18px; height: 18px; }
+      .hl { grid-template-columns: 1fr; gap: 12px; }
+      .hl-fig img { max-height: 190px; }
+    }
+    @media (max-width: 510px) {
+      .profile-links a { font-size: 0; padding: 4px; gap: 0; }
+      .profile-links a svg { width: 22px; height: 22px; }
+      .profile-links { gap: 8px; }
+      #contact { margin-right: auto; }
+      h1 { font-size: 17px; margin-bottom: 3px; }
+      .bio { font-size: 14px; }
+    }
+    @media (max-width: 365px) {
+      nav { font-size: 14px; gap: 6px; }
+      nav > a { white-space: nowrap; }
+      .avatar { width: 62px; height: 62px; }
+      .profile-links { gap: 4px; }
+      #contact img { width: 158px; }
     }
   </style>
 </head>
 <body>
-  <header class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="#about" aria-label="Siyu Liu — home">
-        <span class="brand-mark">SL</span>
-        <span class="brand-name">Fragile Carbon-Based Lifeform</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#awards">Awards</a>
-      </nav>
-    </div>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="home" href="#about">Homepage</a>
+      <a href="#about">About Me</a>
+      <a href="#news">News</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <details class="more" open>
+        <summary aria-label="More sections">
+          <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+        </summary>
+        <div>
+          <a href="#education">Education</a>
+          <a href="#awards">Awards</a>
+        </div>
+      </details>
+    </nav>
   </header>
 
-  <main class="wrap">
-    <!-- Hero -->
-    <section class="hero" id="about" style="border-top:none;">
-      <div class="hero-top">
-        <img class="avatar" src="static/assets/img/photo.jpeg" alt="Siyu Liu" />
-        <div>
-          <p class="eyebrow">AI for Materials Science Researcher</p>
-          <h1>Siyu&nbsp;Liu</h1>
-        </div>
+  <div class="wrap layout" id="about">
+    <aside aria-label="Profile">
+      <img class="avatar" src="static/assets/img/photo.jpeg" alt="Siyu Liu" width="176" height="176" />
+      <div class="bio">
+        <h1>Siyu Liu <span lang="zh-Hans">(刘思宇)</span></h1>
+        <p>Ph.D. Candidate at HKU<br />AI for Materials Science</p>
       </div>
-      <p class="lede">
-        I am a Ph.D. candidate in the <em>Materials Theory Group</em> at HKU, building
-        autonomous workflows that connect atomistic simulations, scientific foundation
-        models, and large language models for accelerated discovery.
-      </p>
-      <ul class="research-list" style="margin: 0 0 30px;">
-        <li>Self-evolving scientific agent systems</li>
-        <li>Understanding materials structure–property relationships</li>
-        <li>Dry–wet closed-loop laboratories</li>
-      </ul>
-      <div class="links">
-        <span class="pill" id="contact">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      <div class="profile-links">
+        <span class="location">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a8 8 0 0 0-8 8c0 5 8 14 8 14s8-9 8-14a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg>
+          Hong Kong, China
+        </span>
+        <span id="contact">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           <img src="static/assets/img/contact.png" width="173" height="16" alt="Email address shown as an image to reduce spam" />
         </span>
-        <a class="pill" href="https://github.com/Grenzlinie" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.28.74-1.57-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.8 1.08.8 2.18v3.24c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+        <a aria-label="GitHub" href="https://github.com/Grenzlinie" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.28.74-1.57-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.8 1.08.8 2.18v3.24c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
           GitHub
         </a>
-        <a class="pill" href="https://scholar.google.com/citations?hl=zh-CN&user=cCE-lrEAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm0 13.5L5 12.7v3.3c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.3l-7 3.8Z"/></svg>
+        <a aria-label="Google Scholar" href="https://scholar.google.com/citations?hl=zh-CN&user=cCE-lrEAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm0 13.5L5 12.7v3.3c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.3l-7 3.8Z"/></svg>
           Google Scholar
         </a>
       </div>
-    </section>
+    </aside>
 
-    <!-- Education -->
-    <section id="education">
-      <h2 class="section-title">Education</h2>
-      <div class="edu-item">
-        <div>
-          <div class="edu-degree">Ph.D. Candidate, Mechanical Engineering</div>
-          <div class="edu-detail">The University of Hong Kong (HKU)</div>
-        </div>
-        <div class="edu-year">2023 – 2027 (expected)</div>
-      </div>
-      <div class="edu-item">
-        <div>
-          <div class="edu-degree">M.S., Physical Electronics</div>
-          <div class="edu-detail">Fudan University</div>
-        </div>
-        <div class="edu-year">2020 – 2023</div>
-      </div>
-      <div class="edu-item">
-        <div>
-          <div class="edu-degree">B.E., Materials Science and Engineering</div>
-          <div class="edu-detail">Central South University</div>
-        </div>
-        <div class="edu-year">2016 – 2020</div>
-      </div>
-    </section>
+    <main>
+      <section class="intro" aria-label="About Me">
+        <p>👋 Hi! I’m <strong>Siyu Liu</strong> (<span lang="zh-Hans">刘思宇</span>), a Ph.D. candidate in Mechanical Engineering at <a href="https://www.hku.hk/">The University of Hong Kong</a>. In the Materials Theory Group, I study how AI agents can learn from the simulations that materials scientists run every day. In our work on <a href="https://arxiv.org/abs/2608.11224">agent memory</a>, we taught agents to remember why a calculation failed and reuse the steps that worked.</p>
+        <p>I’m currently an LLM algorithm intern at <strong>DP Technology</strong> (<span lang="zh-Hans">深势科技</span>), where I develop <a href="https://matmaster.bohrium.com/">MatMaster</a> for materials researchers. I built <strong>MatMasterBench</strong> to test how well agents can read papers, run calculations and carry out experiments. I also work on supervised fine-tuning and reinforcement learning for materials science models.</p>
+        <p>Previously, I built <a href="https://arxiv.org/abs/2603.03655">Mozi</a>, a drug discovery agent, during my internship at the <strong>International Digital Economy Academy (IDEA)</strong>. Before that, I worked on battery materials and fluid simulation at <strong>Shanghai AI Laboratory</strong> and developed web features for Alipay at <strong>Ant Group</strong>.</p>
+        <p>I earned my M.S. at <strong>Fudan University</strong> and my B.E. at <strong>Central South University</strong>.</p>
+      </section>
 
-    <!-- Experience -->
-    <section id="experience">
-      <h2 class="section-title">Experience</h2>
-
-      <div class="exp-item">
-        <div class="exp-head">
-          <div><span class="exp-role">AI for Science Intern</span><span class="exp-org">DP Technology (深势科技)</span></div>
-          <span class="exp-year">Feb 2026 – Present</span>
-        </div>
-        <ul class="exp-points">
-          <li>Designing dry–wet closed-loop solutions for the Suzhou National Laboratory.</li>
-          <li>Building <a href="https://github.com/dptech-corp/bohrium-skills" target="_blank" rel="noopener"><code>bohrium-skills-cli</code></a> to unify management of skills across the DP ecosystem.</li>
-          <li>Developing <a href="https://matmaster.bohrium.com/" target="_blank" rel="noopener">MatMaster</a>, a materials-domain agent.</li>
-          <li>Leading Paper2Arm: high-throughput literature reproduction and agent evaluation.</li>
+      <section id="news" class="news">
+        <h2><span aria-hidden="true">📢</span>News</h2>
+        <ul>
+          <li><time datetime="2026-07">2026/07</time>We submitted our <a href="https://arxiv.org/abs/2608.11224">paper on lifelong AI partners for materials scientists</a> to arXiv. We found that agents could carry lessons from one simulation to the next, even when we changed the underlying model.</li>
+          <li><time datetime="2026-03">2026/03</time>We introduced <a href="https://arxiv.org/abs/2603.03655">Mozi</a>, an agent that lets researchers review and guide each stage of drug discovery.</li>
+          <li><time datetime="2026-02">2026/02</time>I joined <strong>DP Technology</strong> as an LLM algorithm intern to work on <a href="https://matmaster.bohrium.com/">MatMaster</a>.</li>
+          <li><time datetime="2025-08">2025/08</time>I joined <strong>IDEA</strong> to work on AI agents for drug discovery.</li>
+          <li><time datetime="2025-05">2025/05</time>We introduced <a href="https://arxiv.org/abs/2505.10852v1">MatTools</a> to test whether language models can write working simulation code for materials science.</li>
         </ul>
-      </div>
+        <details>
+          <summary><span class="expand">Show more</span><span class="collapse">Show less</span></summary>
+          <ul>
+            <li><time datetime="2024-11">2024/11</time>We shared our <a href="https://arxiv.org/abs/2411.16416">multi-agent approach</a> to discovering equations that describe how readily alloys form metallic glasses.</li>
+            <li><time datetime="2023-09">2023/09</time>I started my Ph.D. in Mechanical Engineering at the University of Hong Kong.</li>
+          </ul>
+        </details>
+      </section>
 
-      <div class="exp-item">
-        <div class="exp-head">
-          <div><span class="exp-role">LLM Algorithm Intern</span><span class="exp-org">IDEA · International Digital Economy Academy</span></div>
-          <span class="exp-year">Aug 2025 – Jan 2026</span>
+      <section id="research">
+        <h2><span aria-hidden="true">🔬</span>Research</h2>
+        <div class="switch">
+          <a href="#research">Research Focus</a>
+          <a href="#publications">All Publications</a>
         </div>
-        <ul class="exp-points">
-          <li>Built <strong>Mozi</strong>, an agent for the full drug-discovery pipeline — target discovery, hit discovery, hit-to-lead, and property optimization.</li>
-          <li>Focused on safety guardrails and controlled workflows so the agent system completes complex drug-discovery tasks within safe boundaries and with humans kept in the loop.</li>
-        </ul>
-      </div>
+        <div id="focus">
+          <article class="hl">
+            <a class="hl-fig" href="https://arxiv.org/abs/2608.11224" target="_blank" rel="noopener">
+              <img src="static/assets/img/papers/memory-centric.png" alt="Memory-centric self-evolving agent for lifelong materials research" loading="lazy" />
+            </a>
+            <div class="hl-body">
+              <span class="hl-tag">AI for Science · arXiv 2026</span>
+              <h3 class="hl-title">Harnessing Agent Memory to Build Lifelong AI Partners for Materials Scientists</h3>
+              <p class="hl-summary">We gave agents a way to save useful procedures and record why calculations failed. Across 49 materials science questions, GPT-5.2’s task success rate rose from 44.2% to 75.4% without changing its model weights.</p>
+              <div class="hl-links"><a href="https://arxiv.org/abs/2608.11224" target="_blank" rel="noopener">Paper →</a></div>
+            </div>
+          </article>
 
-      <div class="exp-item">
-        <div class="exp-head">
-          <div><span class="exp-role">AI for Science Intern</span><span class="exp-org">Shanghai AI Laboratory</span></div>
-          <span class="exp-year">Nov 2022 – Jan 2023</span>
+          <article class="hl">
+            <a class="hl-fig" href="https://openreview.net/forum?id=qqT5zb5dnq" target="_blank" rel="noopener">
+              <img src="static/assets/img/papers/test-time.png" alt="Test-Time Self-Evolution overview figure" loading="lazy" />
+            </a>
+            <div class="hl-body">
+              <span class="hl-tag">LLM · AI4X 2026</span>
+              <h3 class="hl-title">Test-Time Self-Evolution in Multi-Agent Systems for Materials Discovery</h3>
+              <p class="hl-summary">We studied what agents need to learn from earlier calculations. On Sol27LC and MatTools, performance fell when we removed stored experience, feedback from the computing environment or the ability to reuse lessons across conversations.</p>
+              <div class="hl-links"><a href="https://openreview.net/forum?id=qqT5zb5dnq" target="_blank" rel="noopener">Paper →</a></div>
+            </div>
+          </article>
+
+          <article class="hl">
+            <a class="hl-fig" href="https://arxiv.org/abs/2603.03655" target="_blank" rel="noopener">
+              <img src="static/assets/img/papers/mozi.png" alt="Mozi architecture figure" loading="lazy" />
+            </a>
+            <div class="hl-body">
+              <span class="hl-tag">LLM · arXiv 2026</span>
+              <h3 class="hl-title">Mozi: Governed Autonomy for Drug Discovery LLM Agents</h3>
+              <p class="hl-summary">We built Mozi so researchers can review an agent’s decisions throughout a drug discovery project. Mozi scored 21.4% on the drug discovery subset of Humanity’s Last Exam and reduced regression error (SMAPE) by 27% relative to Biomni on PharmaBench.</p>
+              <div class="hl-links"><a href="https://arxiv.org/abs/2603.03655" target="_blank" rel="noopener">Paper →</a></div>
+            </div>
+          </article>
+
+          <article class="hl">
+            <a class="hl-fig" href="https://arxiv.org/abs/2505.10852v1" target="_blank" rel="noopener">
+              <img src="static/assets/img/papers/mattools.png" alt="MatTools benchmark overview figure" loading="lazy" />
+            </a>
+            <div class="hl-body">
+              <span class="hl-tag">LLM · arXiv 2025</span>
+              <h3 class="hl-title">MatTools: Benchmarking Large Language Models for Materials Science Tools</h3>
+              <p class="hl-summary">Can a model that explains a simulation also write the code to run it? In MatTools, language models generated correct simulation code about 20% of the time. Our agent raised that figure to nearly 60%.</p>
+              <div class="hl-links"><a href="https://arxiv.org/abs/2505.10852v1" target="_blank" rel="noopener">Paper →</a></div>
+            </div>
+          </article>
+
+          <article class="hl">
+            <a class="hl-fig" href="https://arxiv.org/abs/2411.16416" target="_blank" rel="noopener">
+              <img src="static/assets/img/papers/materials-laws.png" alt="Materials Laws Discovery framework figure" loading="lazy" />
+            </a>
+            <div class="hl-body">
+              <span class="hl-tag">LLM · arXiv 2024</span>
+              <h3 class="hl-title">A Multi-agent Framework for Materials Laws Discovery</h3>
+              <p class="hl-summary">We asked a team of agents to derive and compare equations for predicting glass formation in alloys. The resulting equation achieved R² = 0.948 at lower formula complexity than traditional approaches.</p>
+              <div class="hl-links"><a href="https://arxiv.org/abs/2411.16416" target="_blank" rel="noopener">Paper →</a></div>
+            </div>
+          </article>
+
+          <article class="hl">
+            <a class="hl-fig" href="https://pubs.rsc.org/en/content/articlelanding/2025/dd/d5dd00061k" target="_blank" rel="noopener">
+              <img src="static/assets/img/papers/elatbot.png" alt="ElaTBot graphical abstract" loading="lazy" />
+            </a>
+            <div class="hl-body">
+              <span class="hl-tag">LLM · Digital Discovery</span>
+              <h3 class="hl-title">LLMs for Material Property Predictions: elastic constant tensor prediction and materials design</h3>
+              <p class="hl-summary">We trained ElaTBot to predict elastic constants and suggest materials with a desired set of properties. On the same training data, its mean absolute error was 33.1% lower than that of earlier materials language models.</p>
+              <div class="hl-links">
+                <a href="https://pubs.rsc.org/en/content/articlelanding/2025/dd/d5dd00061k" target="_blank" rel="noopener">Paper →</a>
+                <a href="https://github.com/Grenzlinie/ElaTBot" target="_blank" rel="noopener">Code →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="hl">
+            <a class="hl-fig" href="https://www.sciencedirect.com/science/article/abs/pii/S1369702124002001" target="_blank" rel="noopener">
+              <img src="static/assets/img/papers/mgbert.png" alt="MgBERT workflow figure" loading="lazy" />
+            </a>
+            <div class="hl-body">
+              <span class="hl-tag">LLM · Materials Today</span>
+              <h3 class="hl-title">A Prompt-Engineered LLM + Deep Learning Workflow for Materials Classification</h3>
+              <p class="hl-summary">We fine-tuned MgBERT on text descriptions of alloy compositions to predict whether an alloy would form a metallic glass. It achieved 95.2% accuracy on the binary classification task, compared with 78.2% for gradient-boosted decision trees.</p>
+              <div class="hl-links">
+                <a href="https://www.sciencedirect.com/science/article/abs/pii/S1369702124002001" target="_blank" rel="noopener">Paper →</a>
+                <a href="https://github.com/Grenzlinie/MgBERT_LLM_Classification_for_Materials_Science" target="_blank" rel="noopener">Code →</a>
+              </div>
+            </div>
+          </article>
         </div>
-        <ul class="exp-points">
-          <li>Equivariant graph neural networks for fluid-field simulation.</li>
-          <li>Symbolic-learning discovery of energy descriptors for lithium batteries.</li>
-        </ul>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-head">
-          <div><span class="exp-role">Frontend Development Intern</span><span class="exp-org">Ant Group</span></div>
-          <span class="exp-year">Jun 2022 – Sep 2022</span>
-        </div>
-        <ul class="exp-points">
-          <li>Improved several Alipay H5 products; implemented personalized ("thousand-faces") dynamic delivery of a frontend component via microservices, and an Alipay repayment-flow upgrade using DRM traffic switching.</li>
-          <li>Helped build the team's mock-data management center and maintain the department's low-code operations web platform — gaining end-to-end familiarity with the software lifecycle from requirements to release.</li>
-        </ul>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-head">
-          <div><span class="exp-role">Frontend Development Intern</span><span class="exp-org">4Paradigm</span></div>
-          <span class="exp-year">May 2022 – Jun 2022</span>
-        </div>
-        <ul class="exp-points">
-          <li>Maintained and extended the department's algorithm-platform frontend management system: a data-source management page with Ant Design, and an algorithm-flow diagram (AntV) rendered from backend query data, with configurable steps managed through a top-level instance for data sharing and I/O validation.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Selected Research -->
-    <section id="research">
-      <h2 class="section-title">Selected Research</h2>
-
-      <article class="hl">
-        <a class="hl-fig" href="https://arxiv.org/abs/2608.11224" target="_blank" rel="noopener">
-          <img src="static/assets/img/papers/memory-centric.png" alt="Memory-centric self-evolving agent for lifelong materials research" loading="lazy" />
-        </a>
-        <div class="hl-body">
-          <span class="hl-tag">AI for Science · arXiv 2026</span>
-          <h3 class="hl-title">Harnessing Agent Memory to Build Lifelong AI Partners for Materials Scientists</h3>
-          <p class="hl-summary">A self-evolving memory framework for materials-science agents that stores scientific experience as inspectable facts and executable skills. Without model-parameter updates, memory raises GPT-5.2 task success on 49 materials-tool-use questions from 44.2% to 75.4%, while reducing repeated errors, tool calls, and trace burden across simulation workflows.</p>
-          <div class="hl-links"><a href="https://arxiv.org/abs/2608.11224" target="_blank" rel="noopener">Paper →</a></div>
-        </div>
-      </article>
-
-      <article class="hl">
-        <a class="hl-fig" href="https://openreview.net/forum?id=qqT5zb5dnq" target="_blank" rel="noopener">
-          <img src="static/assets/img/papers/test-time.png" alt="Test-Time Self-Evolution overview figure" loading="lazy" />
-        </a>
-        <div class="hl-body">
-          <span class="hl-tag">LLM · AI4X 2026</span>
-          <h3 class="hl-title">Test-Time Self-Evolution in Multi-Agent Systems for Materials Discovery</h3>
-          <p class="hl-summary">A file-system-based agent memory that distills failures into reusable <em>Memory</em> and successes into reusable <em>Skills</em>, letting LLM agents accumulate cross-task experience. Ablations on Sol27LC and MatTools confirm that removing the memory, the sandbox feedback, or cross-conversation reuse each lowers task success.</p>
-          <div class="hl-links"><a href="https://openreview.net/forum?id=qqT5zb5dnq" target="_blank" rel="noopener">Paper →</a></div>
-        </div>
-      </article>
-
-      <article class="hl">
-        <a class="hl-fig" href="https://arxiv.org/abs/2603.03655" target="_blank" rel="noopener">
-          <img src="static/assets/img/papers/mozi.png" alt="Mozi architecture figure" loading="lazy" />
-        </a>
-        <div class="hl-body">
-          <span class="hl-tag">LLM · arXiv 2026</span>
-          <h3 class="hl-title">Mozi: Governed Autonomy for Drug Discovery LLM Agents</h3>
-          <p class="hl-summary">A two-plane agent architecture — a Supervisor–Worker control plane (tool constraints, role isolation, reflective replanning) over a workflow plane that models drug discovery as composable Skill Graphs with tool governance, data contracts, and human-in-the-loop. Reaches 21.4% on the HLE drug-discovery subset and beats Biomni, SciMaster, and STELLA (e.g. +65% classification accuracy over Biomni on PharmaBench, +50% MCQ, −27% regression SMAPE).</p>
-          <div class="hl-links"><a href="https://arxiv.org/abs/2603.03655" target="_blank" rel="noopener">Paper →</a></div>
-        </div>
-      </article>
-
-      <article class="hl">
-        <a class="hl-fig" href="https://arxiv.org/abs/2505.10852v1" target="_blank" rel="noopener">
-          <img src="static/assets/img/papers/mattools.png" alt="MatTools benchmark overview figure" loading="lazy" />
-        </a>
-        <div class="hl-body">
-          <span class="hl-tag">LLM · arXiv 2025</span>
-          <h3 class="hl-title">MatTools: Benchmarking Large Language Models for Materials Science Tools</h3>
-          <p class="hl-summary">Two benchmarks — materials Q&amp;A and simulation-code generation — reveal that LLMs answer descriptive questions well but generate correct materials-computation code only ~20% of the time. Our agent system lifts that to nearly 60%.</p>
-          <div class="hl-links"><a href="https://arxiv.org/abs/2505.10852v1" target="_blank" rel="noopener">Paper →</a></div>
-        </div>
-      </article>
-
-      <article class="hl">
-        <a class="hl-fig" href="https://arxiv.org/abs/2411.16416" target="_blank" rel="noopener">
-          <img src="static/assets/img/papers/materials-laws.png" alt="Materials Laws Discovery framework figure" loading="lazy" />
-        </a>
-        <div class="hl-body">
-          <span class="hl-tag">LLM · arXiv 2024</span>
-          <h3 class="hl-title">A Multi-agent Framework for Materials Laws Discovery</h3>
-          <p class="hl-summary">A multi-agent system with depth-first search over formula-derivation paths derives an interpretable law for metallic-glass forming ability (GFA), reaching R² = 0.948 at lower formula complexity than traditional approaches.</p>
-          <div class="hl-links"><a href="https://arxiv.org/abs/2411.16416" target="_blank" rel="noopener">Paper →</a></div>
-        </div>
-      </article>
-
-      <article class="hl">
-        <a class="hl-fig" href="https://pubs.rsc.org/en/content/articlelanding/2025/dd/d5dd00061k" target="_blank" rel="noopener">
-          <img src="static/assets/img/papers/elatbot.png" alt="ElaTBot graphical abstract" loading="lazy" />
-        </a>
-        <div class="hl-body">
-          <span class="hl-tag">LLM · Digital Discovery</span>
-          <h3 class="hl-title">LLMs for Material Property Predictions: elastic constant tensor prediction and materials design</h3>
-          <p class="hl-summary">An end-to-end, multi-task-augmented fine-tuned LLM predicts elastic constant tensors with 33.1% lower MAE than prior materials LLMs on the same training set — while also enabling inverse (property-to-material) design and retrieval-augmented (RAG) prediction.</p>
-          <div class="hl-links">
-            <a href="https://pubs.rsc.org/en/content/articlelanding/2025/dd/d5dd00061k" target="_blank" rel="noopener">Paper →</a>
-            <a href="https://github.com/Grenzlinie/ElaTBot" target="_blank" rel="noopener">Code →</a>
+        <div id="publications" role="region" aria-label="All publications">
+          <div class="pub">
+            <p class="pub-title">Harnessing agent memory to build lifelong AI partners for materials scientists</p>
+            <p class="pub-authors"><span class="me">S. Liu</span>, B. Hu, B. Ye, H. Cao, D. J. Srolovitz*, T. Wen*</p>
+            <div class="pub-meta">
+              <span class="venue">arXiv</span>
+              <span class="pub-year">2026</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2608.11224" target="_blank" rel="noopener">Paper</a></span>
+            </div>
           </div>
-        </div>
-      </article>
 
-      <article class="hl">
-        <a class="hl-fig" href="https://www.sciencedirect.com/science/article/abs/pii/S1369702124002001" target="_blank" rel="noopener">
-          <img src="static/assets/img/papers/mgbert.png" alt="MgBERT workflow figure" loading="lazy" />
-        </a>
-        <div class="hl-body">
-          <span class="hl-tag">LLM · Materials Today</span>
-          <h3 class="hl-title">A Prompt-Engineered LLM + Deep Learning Workflow for Materials Classification</h3>
-          <p class="hl-summary">MgBERT — MatSciBERT adapted for longer token lengths and fine-tuned on Gemini-generated compositional descriptions — raises metallic-glass binary-classification accuracy from 78.2% (GBDT) to 95.2%.</p>
-          <div class="hl-links">
-            <a href="https://www.sciencedirect.com/science/article/abs/pii/S1369702124002001" target="_blank" rel="noopener">Paper →</a>
-            <a href="https://github.com/Grenzlinie/MgBERT_LLM_Classification_for_Materials_Science" target="_blank" rel="noopener">Code →</a>
+          <div class="pub">
+            <p class="pub-title">Test-Time Self-Evolution in Multi-Agent Systems for Materials Discovery</p>
+            <p class="pub-authors"><span class="me">S. Liu</span>, B. Hu, B. Ye, H. Cao, D. J. Srolovitz*, T. Wen*</p>
+            <div class="pub-meta">
+              <span class="venue oral">AI4X-AC 2026 · Oral</span>
+              <span class="pub-year">2026</span>
+              <span class="pub-links"><a href="https://openreview.net/forum?id=qqT5zb5dnq" target="_blank" rel="noopener">Paper</a></span>
+            </div>
           </div>
+
+          <div class="pub">
+            <p class="pub-title">Mozi: Governed Autonomy for Drug Discovery LLM Agents</p>
+            <p class="pub-authors">H. Cao, <span class="me">S. Liu</span>, F. Zhang, ZJ. Liu, H. Li, B. Feng, S. Bai, L. Chen, K. Xie, Y. Li</p>
+            <div class="pub-meta">
+              <span class="venue">arXiv</span>
+              <span class="pub-year">2026</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2603.03655" target="_blank" rel="noopener">Paper</a></span>
+            </div>
+          </div>
+
+          <div class="pub">
+            <p class="pub-title">MatTools: Benchmarking Large Language Models for Materials Science Tools</p>
+            <p class="pub-authors"><span class="me">S. Liu</span>, J. Xu, B. Ye, B. Hu, D. J. Srolovitz*, T. Wen*</p>
+            <div class="pub-meta">
+              <span class="venue">arXiv</span>
+              <span class="pub-year">2025</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2505.10852v1" target="_blank" rel="noopener">Paper</a></span>
+            </div>
+          </div>
+
+          <div class="pub">
+            <p class="pub-title">DrugNav: A Benchmark Dataset of Expert Trajectories for Developing and Evaluating LLM Agents in Multi-Step Drug Discovery</p>
+            <p class="pub-authors">H. Cao, <span class="me">S. Liu</span>, F. Zhang, H. Li, ZJ. Liu, B. Feng, Y. Li</p>
+            <div class="pub-meta">
+              <span class="venue">NeurIPS 2025 · AI for Science Workshop</span>
+              <span class="pub-year">2025</span>
+            </div>
+          </div>
+
+          <div class="pub">
+            <p class="pub-title">Large Language Models for Material Property Predictions: elastic constant tensor prediction and materials design</p>
+            <p class="pub-authors"><span class="me">S. Liu</span>, T. Wen*, B. Ye, Z. Li, D. J. Srolovitz*</p>
+            <div class="pub-meta">
+              <span class="venue">Digital Discovery</span>
+              <span class="pub-year">2025</span>
+              <span class="pub-links">
+                <a href="https://pubs.rsc.org/en/content/articlelanding/2025/dd/d5dd00061k" target="_blank" rel="noopener">Paper</a>
+                <a href="https://github.com/Grenzlinie/ElaTBot" target="_blank" rel="noopener">Code</a>
+              </span>
+            </div>
+          </div>
+
+          <div class="pub">
+            <p class="pub-title">Active Learning for Conditional Inverse Design with Crystal Generation and Foundation Atomic Models</p>
+            <p class="pub-authors">Z. Li, <span class="me">Siyu Liu</span>, B. Ye, D. J. Srolovitz, T. Wen*</p>
+            <div class="pub-meta">
+              <span class="venue">arXiv</span>
+              <span class="pub-year">2025</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2502.16984" target="_blank" rel="noopener">Paper</a></span>
+            </div>
+          </div>
+
+          <div class="pub">
+            <p class="pub-title">A Multi-agent Framework for Materials Laws Discovery</p>
+            <p class="pub-authors">B. Hu, <span class="me">S. Liu</span>, B. Ye, Y. Hao, T. Wen*</p>
+            <div class="pub-meta">
+              <span class="venue">arXiv</span>
+              <span class="pub-year">2024</span>
+              <span class="pub-links"><a href="https://arxiv.org/abs/2411.16416" target="_blank" rel="noopener">Paper</a></span>
+            </div>
+          </div>
+
+          <div class="pub">
+            <p class="pub-title">A Prompt-Engineered Large Language Model, Deep Learning Workflow for Materials Classification</p>
+            <p class="pub-authors"><span class="me">S. Liu</span>, T. Wen*, A. S. L. Pattamatta, D. J. Srolovitz*</p>
+            <div class="pub-meta">
+              <span class="venue">Materials Today</span>
+              <span class="pub-year">2024</span>
+              <span class="pub-links">
+                <a href="https://www.sciencedirect.com/science/article/abs/pii/S1369702124002001" target="_blank" rel="noopener">Paper</a>
+                <a href="https://github.com/Grenzlinie/MgBERT_LLM_Classification_for_Materials_Science" target="_blank" rel="noopener">Code</a>
+              </span>
+            </div>
+          </div>
+
+          <div class="pub">
+            <p class="pub-title">Enhancing the Efficiency and Stability of Inverted Formamidinium-Cesium Lead-Triiodide Perovskite Solar Cells through Lewis Base Pretreatment of Buried Interfaces</p>
+            <p class="pub-authors">J. Wang, <span class="me">S. Liu</span>, X. Guan, K. Wang, S. Shen, C. Cong, C. Chen, F. Xie</p>
+            <div class="pub-meta">
+              <span class="venue">ACS Applied Materials &amp; Interfaces</span>
+              <span class="pub-year">2024</span>
+              <span class="pub-links"><a href="https://pubs.acs.org/doi/abs/10.1021/acsami.4c04901" target="_blank" rel="noopener">Paper</a></span>
+            </div>
+          </div>
+
+          <div class="pub">
+            <p class="pub-title">Surface Cleaning and Passivation Strategy for Durable Inverted Formamidinium–Cesium Triiodide Perovskite Solar Cells</p>
+            <p class="pub-authors">J. Wang, K. Wang, C. Zhang, <span class="me">S. Liu</span>, X. Guan, C. Liang, CC. Chen, F. Xie</p>
+            <div class="pub-meta">
+              <span class="venue">Advanced Energy Materials</span>
+              <span class="pub-year">2023</span>
+              <span class="pub-links"><a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/aenm.202302169" target="_blank" rel="noopener">Paper</a></span>
+            </div>
+          </div>
+
+          <div class="pub">
+            <p class="pub-title">The effects of organic cation rotation in hybrid Organic-Inorganic Perovskites: A critical review</p>
+            <p class="pub-authors"><span class="me">S. Liu</span>, R. Guo, F. Xie</p>
+            <div class="pub-meta">
+              <span class="venue">Materials &amp; Design</span>
+              <span class="pub-year">2022</span>
+              <span class="pub-links"><a href="https://www.sciencedirect.com/science/article/pii/S0264127522005731" target="_blank" rel="noopener">Paper</a></span>
+            </div>
+          </div>
+
+          <div class="pub">
+            <p class="pub-title">Quantum dots-hydrogel composites for biomedical applications</p>
+            <p class="pub-authors">W. Zhou, Z. Hu, J. Wei, H. Dai, Y. Chen, <span class="me">S. Liu</span>, Z. Duan, F. Xie, W. Zhang, R. Guo</p>
+            <div class="pub-meta">
+              <span class="venue">Chinese Chemical Letters</span>
+              <span class="pub-year">2022</span>
+              <span class="pub-links"><a href="https://www.sciencedirect.com/science/article/pii/S1001841721007397" target="_blank" rel="noopener">Paper</a></span>
+            </div>
+          </div>
+
+          <div class="pub">
+            <p class="pub-title">Simple Structural Descriptor Obtained from Symbolic Classification for Predicting the Oxygen Vacancy Defect Formation of Perovskites</p>
+            <p class="pub-authors"><span class="me">S. Liu</span>, J. Wang, Z. Duan, K. Wang, W. Zhang, R. Guo, F. Xie</p>
+            <div class="pub-meta">
+              <span class="venue">ACS Applied Materials &amp; Interfaces</span>
+              <span class="pub-year">2022</span>
+              <span class="pub-links"><a href="https://pubs.acs.org/doi/abs/10.1021/acsami.1c24003" target="_blank" rel="noopener">Paper</a></span>
+            </div>
+          </div>
+
+          <div class="pub">
+            <p class="pub-title">Emission tuning of highly efficient quaternary Ag-Cu-Ga-Se/ZnSe quantum dots for white light-emitting diodes</p>
+            <p class="pub-authors">J. Wei, Z. Hu, W. Zhou, Y. Qiu, H. Dai, Y. Chen, Z. Cui, <span class="me">S. Liu</span>, H. He, W. Zhang, F. Xie, R. Guo</p>
+            <div class="pub-meta">
+              <span class="venue">Journal of Colloid and Interface Science</span>
+              <span class="pub-year">2021</span>
+              <span class="pub-links"><a href="https://www.sciencedirect.com/science/article/pii/S002197972100789X" target="_blank" rel="noopener">Paper</a></span>
+            </div>
+          </div>
+
+          <div class="pub">
+            <p class="pub-title">Role of organic cation orientation in formamidine based perovskite materials</p>
+            <p class="pub-authors"><span class="me">S. Liu</span>, J. Wang, Z. Hu, Z. Duan, H. Zhang, W. Zhang, R. Guo, F. Xie</p>
+            <div class="pub-meta">
+              <span class="venue">Scientific Reports</span>
+              <span class="pub-year">2021</span>
+              <span class="pub-links"><a href="https://www.nature.com/articles/s41598-021-99621-1" target="_blank" rel="noopener">Paper</a></span>
+            </div>
+          </div>
+
+          <div class="pub">
+            <p class="pub-title">Thioacetamide-ligand-mediated synthesis of CsPbBr3–CsPbBr3 homostructured nanocrystals with enhanced stability</p>
+            <p class="pub-authors">H. He, S. Mei, Z. Chen, <span class="me">S. Liu</span>, Z. Wen, Z. Cui, D. Yang, W. Zhang, F. Xie, B. Yang, R. Guo, G. Xing</p>
+            <div class="pub-meta">
+              <span class="venue">Journal of Materials Chemistry C</span>
+              <span class="pub-year">2021</span>
+              <span class="pub-links"><a href="https://pubs.rsc.org/en/content/articlehtml/2021/tc/d1tc02118d" target="_blank" rel="noopener">Paper</a></span>
+            </div>
+          </div>
+
+          <p style="margin-top:22px; color:var(--muted); font-size:0.92rem;">
+            The latest publication list can be found on
+            <a href="https://scholar.google.com/citations?hl=zh-CN&user=cCE-lrEAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener">my Google Scholar</a>.
+          </p>
         </div>
-      </article>
-    </section>
+      </section>
 
-    <!-- Publications -->
-    <section id="publications">
-      <h2 class="section-title">Publications</h2>
+      <section id="experience">
+        <h2><span aria-hidden="true">💼</span>Experience</h2>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>DP Technology · LLM Algorithm Intern</h3>
+            <span class="dates">Feb 2026 – Present</span>
+          </div>
+          <p>I develop <a href="https://matmaster.bohrium.com/">MatMaster</a>, a materials science agent with hundreds of users. I built MatMasterBench to evaluate agents on tasks that span the literature, simulations and experiments. I also set up the infrastructure to fine-tune materials models with supervised learning and reinforcement learning.</p>
+          <p>My other projects include connecting simulations with experiments at Suzhou National Laboratory, building <a href="https://github.com/dptech-corp/bohrium-skills">bohrium-skills-cli</a> and leading Paper2Arm to evaluate how well agents reproduce published results.</p>
+        </article>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>International Digital Economy Academy (IDEA) · LLM Algorithm Intern</h3>
+            <span class="dates">Aug 2025 – Jan 2026</span>
+          </div>
+          <p>I built <a href="https://arxiv.org/abs/2603.03655">Mozi</a> to help scientists identify targets, find hits and refine promising compounds. I designed checkpoints so researchers could see what the agent was doing and decide when to intervene.</p>
+        </article>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>Shanghai AI Laboratory · AI for Science Intern</h3>
+            <span class="dates">Nov 2022 – Jan 2023</span>
+          </div>
+          <p>I used symbolic learning to find descriptors for predicting the energy of lithium batteries and trained equivariant graph neural networks to simulate fluid flow.</p>
+        </article>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>Ant Group · Frontend Development Intern</h3>
+            <span class="dates">Jun 2022 – Sep 2022</span>
+          </div>
+          <p>I worked on Alipay’s mobile web pages, dynamic component delivery and the repayment flow. I also helped build tools for managing test data and creating operations pages with a low-code editor.</p>
+        </article>
+        <article class="entry">
+          <div class="entry-heading">
+            <h3>4Paradigm · Frontend Development Intern</h3>
+            <span class="dates">May 2022 – Jun 2022</span>
+          </div>
+          <p>I built a data source manager with Ant Design and an interactive workflow diagram with AntV for the team’s algorithm platform.</p>
+        </article>
+      </section>
 
-      <div class="pub">
-        <p class="pub-title">Harnessing agent memory to build lifelong AI partners for materials scientists</p>
-        <p class="pub-authors"><span class="me">S. Liu</span>, B. Hu, B. Ye, H. Cao, D. J. Srolovitz*, T. Wen*</p>
-        <div class="pub-meta">
-          <span class="venue">arXiv</span>
-          <span class="pub-year">2026</span>
-          <span class="pub-links"><a href="https://arxiv.org/abs/2608.11224" target="_blank" rel="noopener">Paper</a></span>
+      <section id="education">
+        <h2><span aria-hidden="true">🎓</span>Education</h2>
+        <div class="edu-item">
+          <div>
+            <div class="edu-degree">Ph.D. Candidate, Mechanical Engineering</div>
+            <div class="edu-detail">The University of Hong Kong (HKU)</div>
+          </div>
+          <div class="edu-year">2023 – 2027 (expected)</div>
         </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">Test-Time Self-Evolution in Multi-Agent Systems for Materials Discovery</p>
-        <p class="pub-authors"><span class="me">S. Liu</span>, B. Hu, B. Ye, H. Cao, D. J. Srolovitz*, T. Wen*</p>
-        <div class="pub-meta">
-          <span class="venue oral">AI4X-AC 2026 · Oral</span>
-          <span class="pub-year">2026</span>
-          <span class="pub-links"><a href="https://openreview.net/forum?id=qqT5zb5dnq" target="_blank" rel="noopener">Paper</a></span>
+        <div class="edu-item">
+          <div>
+            <div class="edu-degree">M.S., Physical Electronics</div>
+            <div class="edu-detail">Fudan University</div>
+          </div>
+          <div class="edu-year">2020 – 2023</div>
         </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">Mozi: Governed Autonomy for Drug Discovery LLM Agents</p>
-        <p class="pub-authors">H. Cao, <span class="me">S. Liu</span>, F. Zhang, ZJ. Liu, H. Li, B. Feng, S. Bai, L. Chen, K. Xie, Y. Li</p>
-        <div class="pub-meta">
-          <span class="venue">arXiv</span>
-          <span class="pub-year">2026</span>
-          <span class="pub-links"><a href="https://arxiv.org/abs/2603.03655" target="_blank" rel="noopener">Paper</a></span>
+        <div class="edu-item">
+          <div>
+            <div class="edu-degree">B.E., Materials Science and Engineering</div>
+            <div class="edu-detail">Central South University</div>
+          </div>
+          <div class="edu-year">2016 – 2020</div>
         </div>
-      </div>
+      </section>
 
-      <div class="pub">
-        <p class="pub-title">MatTools: Benchmarking Large Language Models for Materials Science Tools</p>
-        <p class="pub-authors"><span class="me">S. Liu</span>, J. Xu, B. Ye, B. Hu, D. J. Srolovitz*, T. Wen*</p>
-        <div class="pub-meta">
-          <span class="venue">arXiv</span>
-          <span class="pub-year">2025</span>
-          <span class="pub-links"><a href="https://arxiv.org/abs/2505.10852v1" target="_blank" rel="noopener">Paper</a></span>
-        </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">DrugNav: A Benchmark Dataset of Expert Trajectories for Developing and Evaluating LLM Agents in Multi-Step Drug Discovery</p>
-        <p class="pub-authors">H. Cao, <span class="me">S. Liu</span>, F. Zhang, H. Li, ZJ. Liu, B. Feng, Y. Li</p>
-        <div class="pub-meta">
-          <span class="venue">NeurIPS 2025 · AI for Science Workshop</span>
-          <span class="pub-year">2025</span>
-        </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">Large Language Models for Material Property Predictions: elastic constant tensor prediction and materials design</p>
-        <p class="pub-authors"><span class="me">S. Liu</span>, T. Wen*, B. Ye, Z. Li, D. J. Srolovitz*</p>
-        <div class="pub-meta">
-          <span class="venue">Digital Discovery</span>
-          <span class="pub-year">2025</span>
-          <span class="pub-links">
-            <a href="https://pubs.rsc.org/en/content/articlelanding/2025/dd/d5dd00061k" target="_blank" rel="noopener">Paper</a>
-            <a href="https://github.com/Grenzlinie/ElaTBot" target="_blank" rel="noopener">Code</a>
-          </span>
-        </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">Active Learning for Conditional Inverse Design with Crystal Generation and Foundation Atomic Models</p>
-        <p class="pub-authors">Z. Li, <span class="me">Siyu Liu</span>, B. Ye, D. J. Srolovitz, T. Wen*</p>
-        <div class="pub-meta">
-          <span class="venue">arXiv</span>
-          <span class="pub-year">2025</span>
-          <span class="pub-links"><a href="https://arxiv.org/abs/2502.16984" target="_blank" rel="noopener">Paper</a></span>
-        </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">A Multi-agent Framework for Materials Laws Discovery</p>
-        <p class="pub-authors">B. Hu, <span class="me">S. Liu</span>, B. Ye, Y. Hao, T. Wen*</p>
-        <div class="pub-meta">
-          <span class="venue">arXiv</span>
-          <span class="pub-year">2024</span>
-          <span class="pub-links"><a href="https://arxiv.org/abs/2411.16416" target="_blank" rel="noopener">Paper</a></span>
-        </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">A Prompt-Engineered Large Language Model, Deep Learning Workflow for Materials Classification</p>
-        <p class="pub-authors"><span class="me">S. Liu</span>, T. Wen*, A. S. L. Pattamatta, D. J. Srolovitz*</p>
-        <div class="pub-meta">
-          <span class="venue">Materials Today</span>
-          <span class="pub-year">2024</span>
-          <span class="pub-links">
-            <a href="https://www.sciencedirect.com/science/article/abs/pii/S1369702124002001" target="_blank" rel="noopener">Paper</a>
-            <a href="https://github.com/Grenzlinie/MgBERT_LLM_Classification_for_Materials_Science" target="_blank" rel="noopener">Code</a>
-          </span>
-        </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">Enhancing the Efficiency and Stability of Inverted Formamidinium-Cesium Lead-Triiodide Perovskite Solar Cells through Lewis Base Pretreatment of Buried Interfaces</p>
-        <p class="pub-authors">J. Wang, <span class="me">S. Liu</span>, X. Guan, K. Wang, S. Shen, C. Cong, C. Chen, F. Xie</p>
-        <div class="pub-meta">
-          <span class="venue">ACS Applied Materials &amp; Interfaces</span>
-          <span class="pub-year">2024</span>
-          <span class="pub-links"><a href="https://pubs.acs.org/doi/abs/10.1021/acsami.4c04901" target="_blank" rel="noopener">Paper</a></span>
-        </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">Surface Cleaning and Passivation Strategy for Durable Inverted Formamidinium–Cesium Triiodide Perovskite Solar Cells</p>
-        <p class="pub-authors">J. Wang, K. Wang, C. Zhang, <span class="me">S. Liu</span>, X. Guan, C. Liang, CC. Chen, F. Xie</p>
-        <div class="pub-meta">
-          <span class="venue">Advanced Energy Materials</span>
-          <span class="pub-year">2023</span>
-          <span class="pub-links"><a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/aenm.202302169" target="_blank" rel="noopener">Paper</a></span>
-        </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">The effects of organic cation rotation in hybrid Organic-Inorganic Perovskites: A critical review</p>
-        <p class="pub-authors"><span class="me">S. Liu</span>, R. Guo, F. Xie</p>
-        <div class="pub-meta">
-          <span class="venue">Materials &amp; Design</span>
-          <span class="pub-year">2022</span>
-          <span class="pub-links"><a href="https://www.sciencedirect.com/science/article/pii/S0264127522005731" target="_blank" rel="noopener">Paper</a></span>
-        </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">Quantum dots-hydrogel composites for biomedical applications</p>
-        <p class="pub-authors">W. Zhou, Z. Hu, J. Wei, H. Dai, Y. Chen, <span class="me">S. Liu</span>, Z. Duan, F. Xie, W. Zhang, R. Guo</p>
-        <div class="pub-meta">
-          <span class="venue">Chinese Chemical Letters</span>
-          <span class="pub-year">2022</span>
-          <span class="pub-links"><a href="https://www.sciencedirect.com/science/article/pii/S1001841721007397" target="_blank" rel="noopener">Paper</a></span>
-        </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">Quantum dots-hydrogel composites for biomedical applications</p>
-        <p class="pub-authors"><span class="me">S. Liu</span>, J. Wang, Z. Duan, K. Wang, W. Zhang, R. Guo, F. Xie</p>
-        <div class="pub-meta">
-          <span class="venue">ACS Applied Materials &amp; Interfaces</span>
-          <span class="pub-year">2022</span>
-          <span class="pub-links"><a href="https://pubs.acs.org/doi/abs/10.1021/acsami.1c24003" target="_blank" rel="noopener">Paper</a></span>
-        </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">Quantum dots-hydrogel composites for biomedical applications</p>
-        <p class="pub-authors">J. Wei, Z. Hu, W. Zhou, Y. Qiu, H. Dai, Y. Chen, Z. Cui, <span class="me">S. Liu</span>, H. He, W. Zhang, F. Xie, R. Guo</p>
-        <div class="pub-meta">
-          <span class="venue">Journal of Colloid and Interface Science</span>
-          <span class="pub-year">2021</span>
-          <span class="pub-links"><a href="https://www.sciencedirect.com/science/article/pii/S002197972100789X" target="_blank" rel="noopener">Paper</a></span>
-        </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">Role of organic cation orientation in formamidine based perovskite materials</p>
-        <p class="pub-authors"><span class="me">S. Liu</span>, J. Wang, Z. Hu, Z. Duan, H. Zhang, W. Zhang, R. Guo, F. Xie</p>
-        <div class="pub-meta">
-          <span class="venue">Scientific Reports</span>
-          <span class="pub-year">2021</span>
-          <span class="pub-links"><a href="https://www.nature.com/articles/s41598-021-99621-1" target="_blank" rel="noopener">Paper</a></span>
-        </div>
-      </div>
-
-      <div class="pub">
-        <p class="pub-title">Thioacetamide-ligand-mediated synthesis of CsPbBr3–CsPbBr3 homostructured nanocrystals with enhanced stability</p>
-        <p class="pub-authors">H. He, S. Mei, Z. Chen, <span class="me">S. Liu</span>, Z. Wen, Z. Cui, D. Yang, W. Zhang, F. Xie, B. Yang, R. Guo, G. Xing</p>
-        <div class="pub-meta">
-          <span class="venue">Journal of Materials Chemistry C</span>
-          <span class="pub-year">2021</span>
-          <span class="pub-links"><a href="https://pubs.rsc.org/en/content/articlehtml/2021/tc/d1tc02118d" target="_blank" rel="noopener">Paper</a></span>
-        </div>
-      </div>
-
-      <p style="margin-top:22px; color:var(--muted); font-size:0.92rem;">
-        The latest publication list can be found on
-        <a href="https://scholar.google.com/citations?hl=zh-CN&user=cCE-lrEAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener">my Google Scholar</a>.
-      </p>
-    </section>
-
-    <!-- Awards -->
-    <section id="awards">
-      <h2 class="section-title">Honors &amp; Awards</h2>
-      <ul class="awards">
-        <li>National Scholarship, China</li>
-        <li>National Encouragement Scholarship, China</li>
-        <li>Excellent Graduate of Shanghai, China</li>
-        <li>Fudan University Outstanding Student, China</li>
-        <li>Fudan University Outstanding Academic Scholarship, China</li>
-        <li>Outstanding Graduate of Central South University, China</li>
-        <li>Central South University Outstanding Student, China</li>
-        <li>Central South University Outstanding Academic Scholarship, China</li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="wrap">
-    <span>&copy; Siyu Liu 2024–2026 · Hong Kong SAR, China</span>
-    <span>
-      <a href="#contact">Email</a> ·
-      <a href="https://github.com/Grenzlinie" target="_blank" rel="noopener">GitHub</a> ·
-      <a href="https://scholar.google.com/citations?hl=zh-CN&user=cCE-lrEAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener">Scholar</a>
-    </span>
+      <section id="awards">
+        <h2><span aria-hidden="true">🏆</span>Honors &amp; Awards</h2>
+        <ul class="awards">
+          <li>National Scholarship, China</li>
+          <li>National Encouragement Scholarship, China</li>
+          <li>Excellent Graduate of Shanghai, China</li>
+          <li>Fudan University Outstanding Student, China</li>
+          <li>Fudan University Outstanding Academic Scholarship, China</li>
+          <li>Outstanding Graduate of Central South University, China</li>
+          <li>Central South University Outstanding Student, China</li>
+          <li>Central South University Outstanding Academic Scholarship, China</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <footer>
+    <div class="wrap">
+      <span>© 2024–2026 Siyu Liu · Hong Kong SAR, China</span>
+      <a href="#about">Back to top ↑</a>
+    </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <img src="" alt="" />
-  </div>
-
+  <dialog aria-label="Research figure">
+    <button type="button" autofocus>Close ×</button>
+    <img alt="" />
+  </dialog>
   <script>
-    // Click a research figure to zoom it in a lightbox; click the backdrop
-    // (blank area) or press Escape to close. Figures no longer navigate to
-    // the paper — the "Paper →" links handle that.
-    (function () {
-      var lb = document.getElementById('lightbox');
-      if (!lb) { return; }
-      var lbImg = lb.querySelector('img');
-      function open(src, alt) {
-        lbImg.src = src;
-        lbImg.alt = alt || '';
-        lb.classList.add('open');
-        lb.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
+    const menu = document.querySelector('.more');
+    const mobile = matchMedia('(max-width: 720px)');
+    function resetMenu() {
+      menu.open = !mobile.matches;
+    }
+    resetMenu();
+    mobile.addEventListener('change', resetMenu);
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.more summary')) resetMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
       }
-      function close() {
-        lb.classList.remove('open');
-        lb.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-      document.querySelectorAll('a.hl-fig').forEach(function (a) {
-        a.addEventListener('click', function (e) {
-          e.preventDefault();
-          var img = a.querySelector('img');
-          if (img) { open(img.src, img.alt); }
+    });
+
+    // Preserve direct links to both research views and support browser history.
+    const publications = document.getElementById('publications');
+    const focusList = document.getElementById('focus');
+    function showResearch() {
+      const showAll = location.hash === '#publications';
+      publications.hidden = !showAll;
+      focusList.hidden = showAll;
+      document.querySelectorAll('.switch a').forEach(link => {
+        if (link.hash === (showAll ? '#publications' : '#research')) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+      if (showAll) document.getElementById('research').scrollIntoView();
+    }
+    addEventListener('hashchange', () => {
+      if (location.hash === '#research' || location.hash === '#publications') showResearch();
+    });
+    showResearch();
+
+    const viewer = document.querySelector('dialog');
+    if (viewer.showModal) {
+      const preview = viewer.querySelector('img');
+      document.querySelectorAll('.hl-fig').forEach(link => {
+        const figure = link.querySelector('img');
+        link.setAttribute('aria-label', 'Enlarge ' + figure.alt);
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          preview.src = figure.src;
+          preview.alt = figure.alt;
+          viewer.showModal();
         });
       });
-      // Clicking the backdrop closes; clicking the image itself does not.
-      lb.addEventListener('click', close);
-      lbImg.addEventListener('click', function (e) { e.stopPropagation(); });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { close(); }
+      viewer.addEventListener('click', event => {
+        if (event.target !== preview) viewer.close();
       });
-    })();
+    }
   </script>
 </body>
 </html>
