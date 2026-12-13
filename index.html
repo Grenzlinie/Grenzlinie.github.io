@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Siyu Liu (刘思宇) · The University of Hong Kong</title>
-  <meta name="description" content="Siyu Liu, Ph.D. candidate in Mechanical Engineering at the University of Hong Kong. I study how AI agents learn from past simulations and experiments in materials science." />
+  <meta name="description" content="Siyu Liu, Ph.D. candidate in Mechanical Engineering at The University of Hong Kong. My research focuses on materials design and AI agents for scientific computing." />
   <link rel="icon" href="static/assets/favicon.ico" />
   <style>
     :root {
@@ -44,7 +44,6 @@
     nav { display: flex; align-items: center; gap: 32px; height: 54px; }
     nav a, nav summary { color: var(--muted); text-decoration: none; }
     nav a:hover, nav summary:hover { color: var(--link); }
-    .home { font-weight: bold; margin-right: 24px; }
     .more { display: contents; }
     .more summary { display: none; }
     .more div { display: flex; gap: 32px; }
@@ -93,10 +92,23 @@
       padding: 0 5px;
       margin-right: 6px;
     }
-    .news details { margin-top: 9px; }
-    .news summary { width: fit-content; color: var(--link); margin-left: 1.9em; }
-    .news details ul { margin-top: 8px; }
-    .news details[open] .expand, .news details:not([open]) .collapse { display: none; }
+    #older-news { margin-top: 8px; }
+    .news button {
+      margin: 4px 0 0 1.9em;
+      padding: 6px 0;
+      color: var(--link);
+      border: none;
+      background: none;
+    }
+    .news button:hover { text-decoration: underline; }
+    .news button::before {
+      content: "";
+      display: inline-block;
+      border: 5px solid transparent;
+      border-left: 7px solid currentColor;
+      transform-origin: 3px center;
+    }
+    .news button[aria-expanded="true"]::before { transform: rotate(90deg); }
     .switch { display: flex; gap: 20px; margin-bottom: 4px; }
     .switch a { text-decoration: none; padding-bottom: 3px; }
     .switch a[aria-current] {
@@ -113,12 +125,12 @@
       align-items: center;
       padding: 17px 0;
     }
-    .hl + .hl, .entry + .entry, .edu-item + .edu-item { border-top: 1px solid var(--rule); }
+    .hl + .hl, .hl + .entry, .entry + .entry, .edu-item + .edu-item { border-top: 1px solid var(--rule); }
     .hl-fig { cursor: zoom-in; }
     .hl-fig img { display: block; width: 100%; max-height: 158px; object-fit: contain; }
     .hl-tag { display: block; font-size: 14px; color: var(--muted); margin-bottom: 3px; }
     .hl-summary { margin: 5px 0; }
-    .hl-links, .pub-links { display: inline-flex; gap: 12px; }
+    .hl-links, .pub-links { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
     .pub { padding: 10px 0; }
     .pub-title { font-weight: bold; font-size: 16px; }
     .me { font-weight: bold; text-decoration: underline; text-underline-offset: 2px; }
@@ -151,11 +163,9 @@
       h1 { margin-top: 0; }
       .profile-links { margin: 0 0 0 auto; gap: 6px; }
       nav, .more div { gap: 21px; }
-      .home { margin-right: 4px; }
     }
     @media (max-width: 720px) {
       nav { gap: clamp(12px, 4vw, 24px); }
-      .home { display: none; }
       .more { display: block; margin-left: auto; position: relative; }
       .more summary { display: grid; place-content: center; width: 40px; height: 40px; list-style: none; }
       .more summary::-webkit-details-marker { display: none; }
@@ -200,7 +210,6 @@
 <body>
   <header>
     <nav class="wrap" aria-label="Main">
-      <a class="home" href="#about">Homepage</a>
       <a href="#about">About Me</a>
       <a href="#news">News</a>
       <a href="#research">Research</a>
@@ -211,6 +220,7 @@
         </summary>
         <div>
           <a href="#education">Education</a>
+          <a href="#service">Service</a>
           <a href="#awards">Awards</a>
         </div>
       </details>
@@ -246,11 +256,9 @@
 
     <main>
       <section class="intro" aria-label="About Me">
-        <p>👋 Hi! I’m <strong>Siyu Liu</strong> (<span lang="zh-Hans">刘思宇</span>), a Ph.D. candidate in Mechanical Engineering at <a href="https://www.hku.hk/">The University of Hong Kong</a>. In the Materials Theory Group, I study how language models can help us design materials. For example, we trained a model to <a href="https://pubs.rsc.org/en/content/articlehtml/2025/dd/d5dd00061k">predict the elastic constants of a crystal</a>. We can also work backwards, starting with the elastic properties we want and asking the model to suggest candidate materials.</p>
-        <p>More recently, I’ve been working on AI agents that run materials simulations. When we tested language models with <a href="https://arxiv.org/abs/2505.10852">MatTools</a>, we found they could often explain how to run a simulation but struggled to write working code for it. In our work on <a href="https://arxiv.org/abs/2608.11224">agent memory</a>, we showed how agents can use what they learned from one calculation to avoid repeating mistakes in the next.</p>
-        <p>I interned at <a href="https://www.dp.tech/en">DP Technology</a> (<span lang="zh-Hans">深势科技</span>), where I developed <a href="https://matmaster.bohrium.com/">MatMaster</a>, an AI agent for materials scientists. I built <a href="https://huggingface.co/MatMaster-DP">MatMasterBench</a> to test agents on research tasks ranging from reading papers to running experiments. I also worked on supervised fine-tuning and reinforcement learning for materials science models.</p>
-        <p>At the <a href="https://www.idea.edu.cn/">International Digital Economy Academy (IDEA)</a>, I built <a href="https://arxiv.org/abs/2603.03655">Mozi</a>, an AI agent for drug discovery. Earlier, I worked on battery materials and fluid simulations at <a href="https://www.shlab.org.cn/">Shanghai AI Laboratory</a> and developed web features for Alipay at <a href="https://www.antgroup.com/en">Ant Group</a>.</p>
-        <p>Before joining HKU, I earned my M.S. at <strong>Fudan University</strong> and my B.E. at <strong>Central South University</strong>.</p>
+        <p>👋 Hi! I’m <strong>Siyu Liu</strong> (<span lang="zh-Hans">刘思宇</span>), a Ph.D. candidate in Mechanical Engineering at <a href="https://www.hku.hk/">The University of Hong Kong</a>. In the Materials Theory Group, I study how language models can help us design materials. For example, we trained a model to <a href="https://pubs.rsc.org/en/content/articlehtml/2025/dd/d5dd00061k">predict a crystal’s elastic constants</a> and to suggest candidate materials when given a set of target properties.</p>
+        <p>I also build AI agents that run materials simulations. With <a href="https://arxiv.org/abs/2505.10852">MatTools</a>, we found that models could often explain a simulation but struggled to write working code for it. My recent work on <a href="https://arxiv.org/abs/2608.11224">agent memory</a> shows how agents can reuse successful procedures and avoid repeating mistakes across calculations.</p>
+        <p>I welcome <strong>research collaborations</strong> and am looking for <strong>job opportunities</strong> in AI for materials science and scientific computing.</p>
       </section>
 
       <section id="news" class="news">
@@ -261,15 +269,13 @@
           <li><time datetime="2026-03">2026/03</time>We introduced <a href="https://arxiv.org/abs/2603.03655">Mozi</a>, an agent that lets researchers review and guide each stage of drug discovery.</li>
           <li><time datetime="2026-02">2026/02</time>I joined <strong>DP Technology</strong> as an LLM algorithm intern to work on <a href="https://matmaster.bohrium.com/">MatMaster</a>.</li>
           <li><time datetime="2025-08">2025/08</time>I joined <strong>IDEA</strong> to work on AI agents for drug discovery.</li>
-          <li><time datetime="2025-05">2025/05</time>We introduced <a href="https://arxiv.org/abs/2505.10852v1">MatTools</a> to test whether language models can write working simulation code for materials science.</li>
+          <li><time datetime="2025-05">2025/05</time>We introduced <a href="https://arxiv.org/abs/2505.10852">MatTools</a> to test whether language models can write working simulation code for materials science.</li>
         </ul>
-        <details>
-          <summary><span class="expand">Show more</span><span class="collapse">Show less</span></summary>
-          <ul>
-            <li><time datetime="2024-11">2024/11</time>We shared our <a href="https://arxiv.org/abs/2411.16416">multi-agent approach</a> to discovering equations that describe how readily alloys form metallic glasses.</li>
-            <li><time datetime="2023-09">2023/09</time>I started my Ph.D. in Mechanical Engineering at the University of Hong Kong.</li>
-          </ul>
-        </details>
+        <ul id="older-news">
+          <li><time datetime="2024-11">2024/11</time>We shared our <a href="https://arxiv.org/abs/2411.16416">multi-agent approach</a> to discovering equations that describe how readily alloys form metallic glasses.</li>
+          <li><time datetime="2023-09">2023/09</time>I started my Ph.D. in Mechanical Engineering at The University of Hong Kong.</li>
+        </ul>
+        <button type="button" aria-controls="older-news" aria-expanded="false" hidden>Show more</button>
       </section>
 
       <section id="research">
@@ -285,7 +291,7 @@
             </a>
             <div class="hl-body">
               <span class="hl-tag">AI for Science · arXiv 2026</span>
-              <h3 class="hl-title">Harnessing Agent Memory to Build Lifelong AI Partners for Materials Scientists</h3>
+              <h3 class="hl-title">Harnessing agent memory to build lifelong AI partners for materials scientists</h3>
               <p class="hl-summary">We gave agents a way to save useful procedures and record why calculations failed. Across 49 materials science questions, GPT-5.2’s task success rate rose from 44.2% to 75.4% without changing its model weights.</p>
               <div class="hl-links"><a href="https://arxiv.org/abs/2608.11224" target="_blank" rel="noopener">Paper →</a></div>
             </div>
@@ -311,19 +317,27 @@
               <span class="hl-tag">LLM · arXiv 2026</span>
               <h3 class="hl-title">Mozi: Governed Autonomy for Drug Discovery LLM Agents</h3>
               <p class="hl-summary">We built Mozi so researchers can review an agent’s decisions throughout a drug discovery project. Mozi scored 21.4% on the drug discovery subset of Humanity’s Last Exam and reduced regression error (SMAPE) by 27% relative to Biomni on PharmaBench.</p>
-              <div class="hl-links"><a href="https://arxiv.org/abs/2603.03655" target="_blank" rel="noopener">Paper →</a></div>
+              <div class="hl-links">
+                <a href="https://arxiv.org/abs/2603.03655" target="_blank" rel="noopener">Paper →</a>
+                <a href="https://ai4s.idea.edu.cn/ai4s/mozi" target="_blank" rel="noopener">Project →</a>
+                <a href="https://huggingface.co/datasets/IDEA-AI4S/DD100" target="_blank" rel="noopener">DD100 dataset →</a>
+              </div>
             </div>
           </article>
 
           <article class="hl">
-            <a class="hl-fig" href="https://arxiv.org/abs/2505.10852v1" target="_blank" rel="noopener">
+            <a class="hl-fig" href="https://arxiv.org/abs/2505.10852" target="_blank" rel="noopener">
               <img src="static/assets/img/papers/mattools.png" alt="MatTools benchmark overview figure" loading="lazy" />
             </a>
             <div class="hl-body">
               <span class="hl-tag">LLM · arXiv 2025</span>
               <h3 class="hl-title">MatTools: Benchmarking Large Language Models for Materials Science Tools</h3>
               <p class="hl-summary">Can a model that explains a simulation also write the code to run it? In MatTools, language models generated correct simulation code about 20% of the time. Our agent raised that figure to nearly 60%.</p>
-              <div class="hl-links"><a href="https://arxiv.org/abs/2505.10852v1" target="_blank" rel="noopener">Paper →</a></div>
+              <div class="hl-links">
+                <a href="https://arxiv.org/abs/2505.10852" target="_blank" rel="noopener">Paper →</a>
+                <a href="https://github.com/Grenzlinie/MatTools" target="_blank" rel="noopener">Code →</a>
+                <a href="https://github.com/Grenzlinie/MatTools/tree/main/qa_benchmark/generated_qa" target="_blank" rel="noopener">QA dataset →</a>
+              </div>
             </div>
           </article>
 
@@ -345,7 +359,7 @@
             </a>
             <div class="hl-body">
               <span class="hl-tag">LLM · Digital Discovery</span>
-              <h3 class="hl-title">LLMs for Material Property Predictions: elastic constant tensor prediction and materials design</h3>
+              <h3 class="hl-title">Large Language Models for Material Property Predictions: elastic constant tensor prediction and materials design</h3>
               <p class="hl-summary">We trained ElaTBot to predict elastic constants and suggest materials with a desired set of properties. On the same training data, its mean absolute error was 33.1% lower than that of earlier materials language models.</p>
               <div class="hl-links">
                 <a href="https://pubs.rsc.org/en/content/articlelanding/2025/dd/d5dd00061k" target="_blank" rel="noopener">Paper →</a>
@@ -360,12 +374,20 @@
             </a>
             <div class="hl-body">
               <span class="hl-tag">LLM · Materials Today</span>
-              <h3 class="hl-title">A Prompt-Engineered LLM + Deep Learning Workflow for Materials Classification</h3>
+              <h3 class="hl-title">A Prompt-Engineered Large Language Model, Deep Learning Workflow for Materials Classification</h3>
               <p class="hl-summary">We fine-tuned MgBERT on text descriptions of alloy compositions to predict whether an alloy would form a metallic glass. It achieved 95.2% accuracy on the binary classification task, compared with 78.2% for gradient-boosted decision trees.</p>
               <div class="hl-links">
                 <a href="https://www.sciencedirect.com/science/article/abs/pii/S1369702124002001" target="_blank" rel="noopener">Paper →</a>
                 <a href="https://github.com/Grenzlinie/MgBERT_LLM_Classification_for_Materials_Science" target="_blank" rel="noopener">Code →</a>
               </div>
+            </div>
+          </article>
+          <article class="entry">
+            <h3>MatMaster &amp; MatMasterBench</h3>
+            <p>MatMaster helps materials scientists run simulations. MatMasterBench tests how well agents handle research tasks, from reproducing calculations in papers to planning laboratory work.</p>
+            <div class="hl-links">
+              <a href="https://matmaster.bohrium.com/matmaster/" target="_blank" rel="noopener">Try MatMaster →</a>
+              <a href="https://huggingface.co/MatMaster-DP" target="_blank" rel="noopener">MatMasterBench datasets →</a>
             </div>
           </article>
         </div>
@@ -396,7 +418,11 @@
             <div class="pub-meta">
               <span class="venue">arXiv</span>
               <span class="pub-year">2026</span>
-              <span class="pub-links"><a href="https://arxiv.org/abs/2603.03655" target="_blank" rel="noopener">Paper</a></span>
+              <span class="pub-links">
+                <a href="https://arxiv.org/abs/2603.03655" target="_blank" rel="noopener">Paper</a>
+                <a href="https://ai4s.idea.edu.cn/ai4s/mozi" target="_blank" rel="noopener">Project</a>
+                <a href="https://huggingface.co/datasets/IDEA-AI4S/DD100" target="_blank" rel="noopener">DD100 dataset</a>
+              </span>
             </div>
           </div>
 
@@ -406,7 +432,11 @@
             <div class="pub-meta">
               <span class="venue">arXiv</span>
               <span class="pub-year">2025</span>
-              <span class="pub-links"><a href="https://arxiv.org/abs/2505.10852v1" target="_blank" rel="noopener">Paper</a></span>
+              <span class="pub-links">
+                <a href="https://arxiv.org/abs/2505.10852" target="_blank" rel="noopener">Paper</a>
+                <a href="https://github.com/Grenzlinie/MatTools" target="_blank" rel="noopener">Code</a>
+                <a href="https://github.com/Grenzlinie/MatTools/tree/main/qa_benchmark/generated_qa" target="_blank" rel="noopener">QA dataset</a>
+              </span>
             </div>
           </div>
 
@@ -416,6 +446,7 @@
             <div class="pub-meta">
               <span class="venue">NeurIPS 2025 · AI for Science Workshop</span>
               <span class="pub-year">2025</span>
+              <span class="pub-links"><a href="https://openreview.net/pdf?id=wwouNBAQYg" target="_blank" rel="noopener">Paper</a></span>
             </div>
           </div>
 
@@ -434,7 +465,7 @@
 
           <div class="pub">
             <p class="pub-title">Active Learning for Conditional Inverse Design with Crystal Generation and Foundation Atomic Models</p>
-            <p class="pub-authors">Z. Li, <span class="me">Siyu Liu</span>, B. Ye, D. J. Srolovitz, T. Wen*</p>
+            <p class="pub-authors">Z. Li, <span class="me">S. Liu</span>, B. Ye, D. J. Srolovitz, T. Wen*</p>
             <div class="pub-meta">
               <span class="venue">arXiv</span>
               <span class="pub-year">2025</span>
@@ -556,29 +587,29 @@
         <h2><span aria-hidden="true">💼</span>Experience</h2>
         <article class="entry">
           <div class="entry-heading">
-            <h3>DP Technology · LLM Algorithm Intern</h3>
+            <h3><a href="https://www.dp.tech/en">DP Technology</a> · LLM Algorithm Intern</h3>
             <span class="dates">Feb 2026 – Nov 2026</span>
           </div>
           <p>I developed <a href="https://matmaster.bohrium.com/">MatMaster</a>, a materials science agent with hundreds of users. I built <a href="https://huggingface.co/MatMaster-DP">MatMasterBench</a> to evaluate agents on tasks that span the literature, simulations and experiments. I also set up the infrastructure to fine-tune materials models with supervised learning and reinforcement learning.</p>
-          <p>My other projects included connecting simulations with experiments, building <a href="https://github.com/dptech-corp/bohrium-skills">bohrium-skills-cli</a> and leading Paper2Arm to evaluate how well agents reproduce published results.</p>
+          <p>My other projects included connecting simulations with experiments, building <a href="https://github.com/dptech-corp/bohrium-skills">bohrium-skills-cli</a> and leading <a href="https://huggingface.co/datasets/MatMaster-DP/Paper2Arm-5135">Paper2Arm</a> to evaluate how well agents reproduce published results.</p>
         </article>
         <article class="entry">
           <div class="entry-heading">
-            <h3>International Digital Economy Academy (IDEA) · LLM Algorithm Intern</h3>
+            <h3><a href="https://www.idea.edu.cn/">International Digital Economy Academy (IDEA)</a> · LLM Algorithm Intern</h3>
             <span class="dates">Aug 2025 – Jan 2026</span>
           </div>
           <p>I built <a href="https://arxiv.org/abs/2603.03655">Mozi</a> to help scientists identify targets, find hits and refine promising compounds. I designed checkpoints so researchers could see what the agent was doing and decide when to intervene.</p>
         </article>
         <article class="entry">
           <div class="entry-heading">
-            <h3>Shanghai AI Laboratory · AI for Science Intern</h3>
+            <h3><a href="https://www.shlab.org.cn/">Shanghai AI Laboratory</a> · AI for Science Intern</h3>
             <span class="dates">Nov 2022 – Jan 2023</span>
           </div>
           <p>I used symbolic learning to find descriptors for predicting the energy of lithium batteries and trained equivariant graph neural networks to simulate fluid flow.</p>
         </article>
         <article class="entry">
           <div class="entry-heading">
-            <h3>Ant Group · Frontend Development Intern</h3>
+            <h3><a href="https://www.antgroup.com/en">Ant Group</a> · Frontend Development Intern</h3>
             <span class="dates">Jun 2022 – Sep 2022</span>
           </div>
           <p>I worked on Alipay’s mobile web pages, dynamic component delivery and the repayment flow. I also helped build tools for managing test data and creating operations pages with a low-code editor.</p>
@@ -599,7 +630,7 @@
             <div class="edu-degree">Ph.D. Candidate, Mechanical Engineering</div>
             <div class="edu-detail">The University of Hong Kong (HKU)</div>
           </div>
-          <div class="edu-year">2023 - now</div>
+          <div class="edu-year">2023 – Present</div>
         </div>
         <div class="edu-item">
           <div>
@@ -615,6 +646,14 @@
           </div>
           <div class="edu-year">2016 – 2020</div>
         </div>
+      </section>
+
+      <section id="service">
+        <h2><span aria-hidden="true">📋</span>Academic Service</h2>
+        <ul>
+          <li><strong>Journal reviewer</strong> · Computational Materials Science, Computational Materials Today, Scientific Reports · <a href="https://orcid.org/0000-0003-3557-4584">ORCID</a></li>
+          <li><strong>Conference reviewer</strong> · ICML, NeurIPS</li>
+        </ul>
       </section>
 
       <section id="awards">
@@ -644,6 +683,17 @@
     <img alt="" />
   </dialog>
   <script>
+    const newsButton = document.querySelector('.news button');
+    const olderNews = document.getElementById('older-news');
+    // Without JavaScript the entire news archive remains visible.
+    olderNews.hidden = true;
+    newsButton.hidden = false;
+    newsButton.addEventListener('click', () => {
+      olderNews.hidden = !olderNews.hidden;
+      newsButton.setAttribute('aria-expanded', String(!olderNews.hidden));
+      newsButton.textContent = olderNews.hidden ? 'Show more' : 'Show less';
+    });
+
     const menu = document.querySelector('.more');
     const mobile = matchMedia('(max-width: 720px)');
     function resetMenu() {
